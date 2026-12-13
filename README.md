@@ -12,7 +12,7 @@ Biome defaults, with one override:
 - Tabs, 80-column lines, semicolons, trailing commas on multiline lists, arrow parens always.
 - Linter: Biome `recommended` preset.
 - Respects `.gitignore` (VCS integration enabled).
-- Ignores `.ai/` (synced context) and the files release-please writes (`CHANGELOG.md`, `.release-please-manifest.json`).
+- Ignores `.ai/`, `.claude/settings.json` and `.claude/hooks/px/` (synced context and hooks) and the files release-please writes (`CHANGELOG.md`, `.release-please-manifest.json`).
 
 ## Install
 

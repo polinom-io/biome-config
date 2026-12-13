@@ -121,3 +121,19 @@ test('ignores files written by release-please', () => {
 		/release-please-manifest\.json|CHANGELOG\.md/,
 	);
 });
+
+test('ignores Claude files synced from the shared context', () => {
+	const hookDir = join(consumerDir, '.claude', 'hooks', 'px');
+	mkdirSync(hookDir, { recursive: true });
+	const twoSpaceJson = '{\n  "key": "value"\n}\n';
+	writeFileSync(join(consumerDir, '.claude', 'settings.json'), twoSpaceJson);
+	writeFileSync(join(hookDir, 'pr-standard.json'), twoSpaceJson);
+	const result = spawnSync(biomeBin, ['check', '.'], {
+		cwd: consumerDir,
+		encoding: 'utf8',
+	});
+	assert.doesNotMatch(
+		`${result.stdout}${result.stderr}`,
+		/settings\.json|pr-standard\.json/,
+	);
+});
