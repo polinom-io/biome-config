@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/polinom-io/biome-config/compare/v0.1.0...v0.1.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* ignore the synced Claude settings and hooks ([#52](https://github.com/polinom-io/biome-config/issues/52)) ([5f4a869](https://github.com/polinom-io/biome-config/commit/5f4a869387f4e2034e11102dac553716a3e27ff9))
+
 ## 0.1.0 (2026-11-23)
 
 
