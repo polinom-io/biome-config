@@ -5,15 +5,7 @@
 
 ## Shared context
 
-Polinom.io rules are synced into `.ai/`; edit them upstream, never here. If your harness has not already loaded them, read each file when its trigger applies:
-
-1. `.ai/global.md`: before any task.
-2. `.ai/engineering/engineering.md`: before any commit, PR, branch, release or CI change.
-3. `.ai/project-overview.md`: before planning, scoping or explaining work in this repo.
-4. `.ai/business-rules.md`: before changing domain logic, data models or validations.
-5. `.ai/engineering/tech-stacks/tech-stacks.md`, then the stack files present (`node-typescript.md`): before writing or reviewing code.
-6. `.ai/engineering/ux-ui.md`: before designing or changing screens, flows, UI copy, accessibility or analytics events.
-7. `.ai/company-public.md`: before describing Polinom.io publicly.
+Polinom.io rules are synced into `.ai/`; edit them upstream, never here. The index at the end of this file, kept by the context sync, lists each file and when to read it.
 
 ## Commands
 
