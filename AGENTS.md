@@ -49,4 +49,5 @@ Read on demand, when the trigger applies:
 15. `.ai/brand.md`: before customer-facing text, documents or visual design; in private repos together with `brand-internal.md`.
 16. `.ai/engineering/cloud-providers/aws-guidance.md`: before AWS work; in private repos together with `aws.md`.
 17. `.ai/engineering/ai-agents.md`: before building, configuring or running an AI agent, adding a RAG index, proposing a learning for shared context, or running an agent above level 2 (section 6, autonomy).
+18. `.ai/engineering/documentation.md`: before creating or restructuring a document, README or context file.
 <!-- px-ai-index:end -->
