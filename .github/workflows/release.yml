@@ -17,7 +17,7 @@ jobs:
   release-please:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@d20d5636275fd861f448c41011040c01ab7704b4 # v0.26.0
+    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@9b6dc00c35e353c4f2c5df1f35d5be7c34737499 # v0.26.1
     with:
       app-client-id: ${{ vars.PX_RELEASE_PLEASE_APP_CLIENT_ID }}
     secrets:
@@ -29,7 +29,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: polinom-io/px-workflows-public/.github/workflows/publish-node.yml@d20d5636275fd861f448c41011040c01ab7704b4 # v0.26.0
+    uses: polinom-io/px-workflows-public/.github/workflows/publish-node.yml@9b6dc00c35e353c4f2c5df1f35d5be7c34737499 # v0.26.1
     with:
       tag: ${{ needs.release-please.outputs.tag_name }}
       build-script: ""
