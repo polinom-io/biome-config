@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
+    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@d20d5636275fd861f448c41011040c01ab7704b4 # v0.26.0
     with:
       lint-script: check
       build-script: ""
@@ -32,7 +32,7 @@ jobs:
     if: always()
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
+    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@d20d5636275fd861f448c41011040c01ab7704b4 # v0.26.0
     with:
       results: ${{ toJSON(needs) }}
       allow-skipped: node
