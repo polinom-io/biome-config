@@ -16,4 +16,4 @@ jobs:
   gitignore:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@9b6dc00c35e353c4f2c5df1f35d5be7c34737499 # v0.26.1
+    uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@cc1d093077fe39160293261e38e6af7523b98033 # v0.27.0
