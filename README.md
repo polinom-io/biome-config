@@ -10,7 +10,7 @@ Biome defaults, with one override:
 
 - Single quotes in JS/TS (JSX attributes keep double quotes).
 - Tabs, 80-column lines, semicolons, trailing commas on multiline lists, arrow parens always.
-- Linter: Biome `recommended` preset.
+- Linter: Biome `recommended` preset, with `noNonNullAssertion` off in test files (`test/`, `tests/`, `*.test.ts(x)`, `*.spec.ts(x)`): its unsafe fix can make a failing assertion pass.
 - Respects `.gitignore` (VCS integration enabled).
 - Ignores `.ai/`, `.claude/settings.json` and `.claude/hooks/px/` (synced context and hooks) and the files release-please writes (`CHANGELOG.md`, `.release-please-manifest.json`).
 

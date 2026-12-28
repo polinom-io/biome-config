@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 
 const repoRoot = resolve(import.meta.dirname, '..');
@@ -136,4 +136,40 @@ test('ignores Claude files synced from the shared context', () => {
 		`${result.stdout}${result.stderr}`,
 		/settings\.json|pr-standard\.json/,
 	);
+});
+
+/** Writes a file with a non-null assertion and returns the lint report. */
+function lintNonNullAssertion(filePath: string): string {
+	mkdirSync(join(consumerDir, dirname(filePath)), { recursive: true });
+	writeFileSync(
+		join(consumerDir, filePath),
+		'export const first = (items: string[]) => items[0]!;\n',
+	);
+	const result = spawnSync(biomeBin, ['lint', filePath], {
+		cwd: consumerDir,
+		encoding: 'utf8',
+	});
+	return `${result.stdout}${result.stderr}`;
+}
+
+test('allows non-null assertions in test files', () => {
+	const testFiles = [
+		'test/helper.ts',
+		'tests/helper.ts',
+		'src/user.test.ts',
+		'src/user.test.tsx',
+		'src/user.spec.ts',
+		'src/user.spec.tsx',
+	];
+	for (const filePath of testFiles) {
+		assert.doesNotMatch(
+			lintNonNullAssertion(filePath),
+			/noNonNullAssertion/,
+			filePath,
+		);
+	}
+});
+
+test('reports non-null assertions outside test files', () => {
+	assert.match(lintNonNullAssertion('src/user.ts'), /noNonNullAssertion/);
 });
