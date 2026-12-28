@@ -1,7 +1,7 @@
 @AGENTS.md
 @.ai/global.md
 @.ai/company-public.md
-@.ai/engineering/engineering.md
+@.ai/engineering/development-workflow.md
 @.ai/engineering/tech-stacks/tech-stacks.md
 @.ai/engineering/tech-stacks/node-typescript.md
 
