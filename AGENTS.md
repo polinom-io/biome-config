@@ -28,7 +28,7 @@ Polinom.io rules are synced into `.ai/`; edit them upstream, never here. The ind
 Always loaded (read them first if your harness has not):
 
 1. `.ai/global.md`
-2. `.ai/engineering/engineering.md`
+2. `.ai/engineering/development-workflow.md`
 
 Read on demand, when the trigger applies:
 
