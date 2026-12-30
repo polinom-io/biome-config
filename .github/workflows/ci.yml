@@ -5,8 +5,6 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
-  schedule:
-    - cron: "0 9 * * 1"
 
 permissions:
   contents: read
@@ -25,10 +23,15 @@ jobs:
       lint-script: check
       build-script: ""
 
+  lockfiles:
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/lockfiles-check.yml@cc1d093077fe39160293261e38e6af7523b98033 # v0.27.0
+
   # Single required check `ci / gate`. ci-node skips draft pull requests, so a
   # skipped `node` is allowed (documented cost skip in px-workflows-public).
   ci:
-    needs: [node]
+    needs: [node, lockfiles]
     if: always()
     permissions:
       contents: read

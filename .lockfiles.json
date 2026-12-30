@@ -1,0 +1,11 @@
+{
+	"$schema": "https://raw.githubusercontent.com/polinom-io/px-workflows-public/cc1d093077fe39160293261e38e6af7523b98033/schemas/lockfiles.schema.json",
+	"version": 1,
+	"units": [
+		{
+			"root": ".",
+			"manager": "pnpm",
+			"install": "pnpm install --frozen-lockfile"
+		}
+	]
+}
