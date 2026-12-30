@@ -17,7 +17,7 @@ Planned initiatives, pilots and ideas for `@polinom-io/biome-config`.
 | `idea`    | Nobody has decided to do it                |
 | `planned` | Decided; no work done                      |
 | `active`  | Work under way                             |
-| `on-hold` | Work done, then we chose to stop           |
+| `on-hold` | Started, but nobody works on it now        |
 | `done`    | Finished, with date and link to the result |
 | `dropped` | Not going to be done, with date and reason |
 
