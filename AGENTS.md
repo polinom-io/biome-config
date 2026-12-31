@@ -3,26 +3,31 @@
 
 `@polinom-io/biome-config`: the shared Biome formatter and linter configuration for Polinom.io JavaScript and TypeScript repos.
 
-## Shared context
+## 1. Shared context
 
-Polinom.io rules are synced into `.ai/`; edit them upstream, never here. The index at the end of this file, kept by the context sync, lists each file and when to read it.
+1.1 Polinom.io rules are synced into `.ai/`; edit them upstream, never here. The index at the end of this file, kept by the context sync, lists each file and when to read it.
 
-## Commands
+## 2. Commands
 
-- Install: `pnpm install --frozen-lockfile`
-- Typecheck: `pnpm typecheck`
-- Test: `pnpm test`
-- Lint and format check: `pnpm check`
+2.1 Install: `pnpm install --frozen-lockfile`
 
-## Architecture
+2.2 Typecheck: `pnpm typecheck`
 
-- `biome.json`: the published config, exported as `@polinom-io/biome-config/biome`.
-- `test/`: builds a throwaway consumer project that extends the config from `node_modules` and asserts formatter output and lint results.
+2.3 Test: `pnpm test`
 
-## Rules
+2.4 Lint and format check: `pnpm check`
 
-- Every style change is a breaking change for consumers: add or update a test, and mark it `feat!:` when it reformats existing code.
-- Keep the config close to Biome defaults; each override needs a reason in the PR.
+## 3. Architecture
+
+3.1 `biome.json`: the published config, exported as `@polinom-io/biome-config/biome`.
+
+3.2 `test/`: builds a throwaway consumer project that extends the config from `node_modules` and asserts formatter output and lint results.
+
+## 4. Rules
+
+4.1 Every style change is a breaking change for consumers: add or update a test, and mark it `feat!:` when it reformats existing code.
+
+4.2 Keep the config close to Biome defaults; each override needs a reason in the PR.
 
 <!-- px-ai-index:start. Managed by the Polinom.io context sync from each file's trigger; don't edit inside. -->
 Always loaded (read them first if your harness has not):
