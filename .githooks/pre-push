@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Runs the repo's single lint entry point (the one CI calls) before a push.
+# CI stays the gate; skip with `git push --no-verify` only when the owner asks.
+set -euo pipefail
+# shellcheck source=scripts/require-bash.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../scripts/require-bash.sh"
+root="$(git rev-parse --show-toplevel)"
+[ -x "$root/scripts/lint.sh" ] || exit 0
+exec "$root/scripts/lint.sh"

@@ -104,3 +104,9 @@ pnpm typecheck
 pnpm test    # verifies the config through a consumer project
 pnpm check   # lints and formats this repo with its own config
 ```
+
+4.2 Once per clone, enable the pre-push hook, which runs `scripts/lint.sh` (bash 5.2 or newer):
+
+```sh
+git config core.hooksPath .githooks
+```
