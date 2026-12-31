@@ -4,42 +4,57 @@ Polinom.io shared [Biome](https://biomejs.dev) configuration for formatting and 
 
 It replaces the legacy `@polinom.io/eslint-config` and `@polinom.io/prettier-config` packages.
 
-## Style
+**Contents**
 
-Biome defaults, with one override:
+1. [Style](#1-style)
+2. [Install](#2-install)
+3. [Use](#3-use)
+4. [Development](#4-development)
 
-- Single quotes in JS/TS (JSX attributes keep double quotes).
-- Tabs, 80-column lines, semicolons, trailing commas on multiline lists, arrow parens always.
-- Linter: Biome `recommended` preset, with `noNonNullAssertion` off in test files (`test/`, `tests/`, `*.test.ts(x)`, `*.spec.ts(x)`): its unsafe fix can make a failing assertion pass.
-- Respects `.gitignore` (VCS integration enabled).
-- Ignores `.ai/`, `.claude/settings.json` and `.claude/hooks/px/` (synced context and hooks) and the files release-please writes (`CHANGELOG.md`, `.release-please-manifest.json`).
+## 1. Style
 
-## Install
+1.1 Biome defaults, with one override: single quotes in JS/TS (JSX attributes keep double quotes).
 
-The package is published to GitHub Packages, which requires authentication even to read.
+1.2 Tabs, 80-column lines, semicolons, trailing commas on multiline lists, arrow parens always.
 
-1. Create a GitHub token with the `read:packages` scope (a classic personal access token, or `gh auth refresh -s read:packages` and `gh auth token`).
-2. Map the `@polinom-io` scope and the token once in your user `~/.npmrc` (never in the repo; pnpm 12 only reads credentials from the user config):
+1.3 Linter: Biome `recommended` preset, with `noNonNullAssertion` off in test files (`test/`, `tests/`, `*.test.ts(x)`, `*.spec.ts(x)`): its unsafe fix can make a failing assertion pass.
 
-   ```ini
-   @polinom-io:registry=https://npm.pkg.github.com
-   //npm.pkg.github.com/:_authToken=<token with read:packages>
-   ```
+1.4 Respects `.gitignore` (VCS integration enabled).
 
-3. Install it with Biome pinned to an exact version (peer range `>=2.6.8 <3`):
+1.5 Ignores `.ai/`, `.claude/settings.json` and `.claude/hooks/px/` (synced context and hooks) and the files release-please writes (`CHANGELOG.md`, `.release-please-manifest.json`).
 
-   ```sh
-   pnpm add -D -E @biomejs/biome @polinom-io/biome-config
-   ```
+## 2. Install
 
-### In GitHub Actions
+2.1 The package is published to GitHub Packages, which requires authentication even to read.
+
+2.2 Add the `read:packages` scope to your `gh` login and export its token (never create a classic personal access token; the organization refuses them):
+
+```sh
+gh auth refresh -s read:packages
+export NPM_TOKEN="$(gh auth token)"
+```
+
+2.3 Map the `@polinom-io` scope and the token once in your user `~/.npmrc` (never in the repo; pnpm 12 only reads credentials from the user config):
+
+```ini
+@polinom-io:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
+```
+
+2.4 Install it with Biome pinned to an exact version (peer range `>=2.6.8 <3`):
+
+```sh
+pnpm add -D -E @biomejs/biome @polinom-io/biome-config
+```
+
+### 2.5 In GitHub Actions
 
 The workflow's `GITHUB_TOKEN` can read the package: grant the job `packages: read` and write the scope and token to the user `~/.npmrc` before installing.
 
 ```yaml
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: read
@@ -55,9 +70,9 @@ jobs:
       - run: pnpm biome ci .
 ```
 
-## Use
+## 3. Use
 
-`biome.json`:
+3.1 `biome.json`:
 
 ```json
 {
@@ -66,7 +81,7 @@ jobs:
 }
 ```
 
-`package.json` scripts:
+3.2 `package.json` scripts:
 
 ```json
 {
@@ -77,9 +92,11 @@ jobs:
 }
 ```
 
-In CI, run `pnpm biome ci .`.
+3.3 In CI, run `pnpm biome ci .`.
 
-## Development
+## 4. Development
+
+4.1 Commands:
 
 ```sh
 pnpm install
